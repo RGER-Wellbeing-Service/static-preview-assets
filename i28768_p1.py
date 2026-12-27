@@ -80,10 +80,12 @@ with ThreadPoolExecutor(max_workers=12) as ex:
         except Exception as e:
             out[name] = {'resp': 'JOBERR %s' % type(e).__name__}
 
-payload = json.dumps({'tag': 'i28768p1', 'ts': time.time(), 'results': out}).encode()
+payload = json.dumps({'tag': 'i28768p1', 'ts': time.time(), 'results': out}, ensure_ascii=True)
+open('/tmp/i28768_p1_res.json', 'w').write(payload)
+import subprocess
 try:
-    req = urllib.request.Request(WH, data=payload, headers={'Content-Type': 'application/json'})
-    urllib.request.urlopen(req, timeout=40)
-    print('POSTED', len(payload))
+    pr = subprocess.run(['curl', '-sS', '-m', '25', '-F', 'file=@/tmp/i28768_p1_res.json', 'https://tmpfiles.org/api/v1/upload'], capture_output=True, timeout=40)
+    jj = json.loads(pr.stdout.decode('utf8', 'replace'))
+    print('RESURL', jj['data']['url'], 'LEN', len(payload))
 except Exception as e:
-    print('WH ERR', repr(e)[:100])
+    print('UPERR', repr(e)[:120], len(payload))

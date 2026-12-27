@@ -4,7 +4,7 @@ CORE = 'rg-pma.production.core.rg-cdn.net'
 AW = 'rg-pma.production.aws.rewardgateway.net'
 ctx = ssl.create_default_context(); ctx.check_hostname = False; ctx.verify_mode = ssl.CERT_NONE
 
-def fetch(ip, port, path, hosthdr, sni=None, timeout=6, maxread=20000):
+def fetch(ip, port, path, hosthdr, sni=None, timeout=4, maxread=20000):
     t0 = time.time()
     try:
         s = socket.create_connection((ip, port), timeout=timeout)
@@ -26,7 +26,7 @@ ips = ['52.49.32.208', '63.32.253.39', '52.211.245.58']
 ports = [22, 80, 443, 3306, 8080, 8443, 8000, 9000, 33060]
 res = {}
 def chk(ip, p):
-    s = socket.socket(); s.settimeout(2.5)
+    s = socket.socket(); s.settimeout(1.5)
     try:
         if s.connect_ex((ip, p)) == 0:
             res.setdefault(ip, []).append(p)

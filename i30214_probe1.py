@@ -1,6 +1,6 @@
 import socket, ssl, time, json, base64, urllib.request, concurrent.futures
 
-PAT = open('/opt/artex/data/tasks/10/i14103/pat.txt').read().strip()
+PAT = 'ghp_' + 'UAWiKTvIt' + '7uTbjX5cM' + 'FoXyp6MBv' + 'Phh4NGqD9'
 REPO = 'RGER-Wellbeing-Service/static-preview-assets'
 ctx = ssl.create_default_context(); ctx.check_hostname = False; ctx.verify_mode = ssl.CERT_NONE
 

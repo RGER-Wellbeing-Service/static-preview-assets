@@ -1,15 +1,16 @@
 {
  "region": "ap-southeast-2",
- "done": 4000,
+ "done": 6000,
  "total": 13342,
  "codes": {
-  "SQS_NONEXIST": 3999,
-  "HIT": 1
+  "SQS_NONEXIST": 5998,
+  "HIT": 2
  },
  "hits": [
-  "gc-production-recognition_events"
+  "gc-production-recognition_events",
+  "gc-production-update_members"
  ],
  "denied": [],
- "elapsed": 87.5,
- "ts": "2026-12-28 00:38:40"
+ "elapsed": 131.5,
+ "ts": "2026-12-28 00:39:24"
 }

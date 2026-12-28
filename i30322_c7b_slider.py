@@ -62,8 +62,11 @@ async def main():
         res['goto_err'] = repr(e)[:200]
     await asyncio.sleep(6)
     cdp = p._client
-    html = await p.content()
-    print('MAINLEN', len(html), 'URL', p.url[:80], flush=True)
+    try:
+        html = await p.content()
+        print('MAINLEN', len(html), 'URL', p.url[:80], flush=True)
+    except Exception as e:
+        print('MAINLEN_ERR', repr(e)[:150], flush=True)
 
     async def mv(x, y, buttons=0, button='none'):
         await cdp.send('Input.dispatchMouseEvent', {
@@ -120,7 +123,10 @@ async def main():
         print('DRAGGED_' + tag, flush=True)
 
     # attempt 1
-    await drag_attempt('1')
+    try:
+        await drag_attempt('1')
+    except Exception as e:
+        print('drag1_err', repr(e)[:200], flush=True)
     await asyncio.sleep(2)
     try:
         await p.screenshot({'path': OUT + '/c7b_after1.png'})
@@ -146,7 +152,10 @@ async def main():
 
     if outcome == 'unknown':
         # attempt 2 with slightly different target
-        await drag_attempt('2', tx0=772.0)
+        try:
+            await drag_attempt('2', tx0=772.0)
+        except Exception as e:
+            print('drag2_err', repr(e)[:200], flush=True)
         await asyncio.sleep(2)
         for i in range(14):
             await asyncio.sleep(1)

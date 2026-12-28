@@ -1,12 +1,15 @@
 {
  "region": "eu-west-1",
- "done": 2000,
+ "done": 4000,
  "total": 13342,
  "codes": {
-  "SQS_NONEXIST": 2000
+  "SQS_NONEXIST": 3999,
+  "HIT": 1
  },
- "hits": [],
+ "hits": [
+  "gc-production-recognition_events"
+ ],
  "denied": [],
- "elapsed": 7.8,
- "ts": "2026-12-28 00:42:15"
+ "elapsed": 17.3,
+ "ts": "2026-12-28 00:42:24"
 }

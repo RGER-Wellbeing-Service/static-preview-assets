@@ -1,12 +1,12 @@
 {
  "region": "eu-central-1",
- "done": 4000,
+ "done": 6000,
  "total": 13342,
  "codes": {
-  "SQS_NONEXIST": 4000
+  "SQS_NONEXIST": 6000
  },
  "hits": [],
  "denied": [],
- "elapsed": 21.4,
- "ts": "2026-12-28 00:45:10"
+ "elapsed": 32.2,
+ "ts": "2026-12-28 00:45:20"
 }

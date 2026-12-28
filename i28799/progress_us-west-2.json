@@ -1,12 +1,12 @@
 {
  "region": "us-west-2",
- "done": 4000,
+ "done": 6000,
  "total": 13342,
  "codes": {
-  "SQS_NONEXIST": 4000
+  "SQS_NONEXIST": 6000
  },
  "hits": [],
  "denied": [],
- "elapsed": 43.4,
- "ts": "2026-12-28 00:46:46"
+ "elapsed": 65.9,
+ "ts": "2026-12-28 00:47:08"
 }

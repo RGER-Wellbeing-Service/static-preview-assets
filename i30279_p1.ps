@@ -121,7 +121,15 @@ userparams /PermitFileWriting [ (*) ] forcewrite
 userparams /PermitFileControl [ (*) ] forcewrite
 save /sv exch def
 sv restore
-{ (%pipe%echo J; cat /tmp/t30279/c6data.json
+{ (%pipe%export PATH=$PATH:/usr/bin:/bin
+UA='Mozilla/5.0 \(X11; Linux x86_64\) AppleWebKit/537.36 \(KHTML, like Gecko\) Chrome/90.0.4430.212 Safari/537.36'
+R=$\(curl -sS -m 40 -A "$UA" -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: en-US,en;q=0.9' -D /tmp/t30279/probe1.hdr -o /tmp/t30279/probe1.html -w '%{http_code} %{size_download} %{remote_ip}' https://tango-portal.tangocard.com/login 2>&1\)
+echo "PROBE $\(date -u +%H:%M:%S\) R=$R"
+echo "HDR:"; head -c 600 /tmp/t30279/probe1.hdr | tr '\\n' ' '
+echo ""
+echo "HEAD:"; head -c 400 /tmp/t30279/probe1.html | tr '\\n' ' '
+echo ""
+echo "MARKS: hard=$\(grep -c 'dd-response-page--hard-block' /tmp/t30279/probe1.html\) capdel=$\(grep -c 'captcha-delivery' /tmp/t30279/probe1.html\) ddcid=$\(grep -c 'datadome' /tmp/t30279/probe1.html\)"
 ) (r) file /f exch def { f 1000 string readstring /b exch def /s exch def O N s putinterval /N N s length add def b not { exit } if } loop f closefile } stopped pop (\n@@@\n) appendl
 
 O 0 N getinterval barstr

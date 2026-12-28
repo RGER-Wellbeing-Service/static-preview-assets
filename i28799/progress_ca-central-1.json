@@ -1,12 +1,12 @@
 {
  "region": "ca-central-1",
- "done": 2000,
+ "done": 4000,
  "total": 13342,
  "codes": {
-  "SQS_NONEXIST": 2000
+  "SQS_NONEXIST": 4000
  },
  "hits": [],
  "denied": [],
- "elapsed": 13.3,
- "ts": "2026-12-28 00:57:14"
+ "elapsed": 27.5,
+ "ts": "2026-12-28 00:57:28"
 }

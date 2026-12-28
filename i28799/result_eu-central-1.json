@@ -1,0 +1,13 @@
+{
+ "region": "eu-central-1",
+ "acct": "694652915633",
+ "total": 13342,
+ "codes": {
+  "SQS_NONEXIST": 13342
+ },
+ "hits": [],
+ "denied": [],
+ "others": [],
+ "elapsed": 73.1,
+ "ts": "2026-12-28 00:46:01"
+}

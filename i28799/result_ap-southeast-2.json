@@ -1,0 +1,25 @@
+{
+ "region": "ap-southeast-2",
+ "acct": "694652915633",
+ "total": 13342,
+ "codes": {
+  "SQS_NONEXIST": 13340,
+  "HIT": 2
+ },
+ "hits": [
+  {
+   "name": "gc-production-recognition_events",
+   "code": 200,
+   "body": "<?xml version=\"1.0\"?><GetQueueAttributesResponse xmlns=\"http://queue.amazonaws.com/doc/2012-11-05/\"><GetQueueAttributesResult><Attribute><Name>QueueArn</Name><Value>arn:aws:sqs:ap-southeast-2:694652915633:gc-production-recognition_events</Value></Attribute></GetQueueAttributesResult><ResponseMetadata><RequestId>e5d51413-eeed-501d-ad25-77b85f20ae33</RequestId></ResponseMetadata></GetQueueAttributesResponse>"
+  },
+  {
+   "name": "gc-production-update_members",
+   "code": 200,
+   "body": "<?xml version=\"1.0\"?><GetQueueAttributesResponse xmlns=\"http://queue.amazonaws.com/doc/2012-11-05/\"><GetQueueAttributesResult><Attribute><Name>QueueArn</Name><Value>arn:aws:sqs:ap-southeast-2:694652915633:gc-production-update_members</Value></Attribute></GetQueueAttributesResult><ResponseMetadata><RequestId>64af230a-dd74-5cf0-b729-40a16c9f287d</RequestId></ResponseMetadata></GetQueueAttributesResponse>"
+  }
+ ],
+ "denied": [],
+ "others": [],
+ "elapsed": 293.0,
+ "ts": "2026-12-28 00:42:06"
+}

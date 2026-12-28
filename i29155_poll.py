@@ -57,6 +57,7 @@ def scan_kw(txt):
 t0 = time.time(); end = t0 + DUR
 f_act = open(OUT_ACT, 'w'); f_kw = open(OUT_KW, 'w'); f_cli = open(OUT_CLI, 'w')
 f_kw.write('poll_start epoch=%d dur=%d\n' % (int(t0), DUR)); f_kw.flush()
+print('POLL_START', int(t0), 'dur', DUR, flush=True)
 
 # fqdn start snapshot
 fb, _ = mgr('fqdncache', timeout=6)

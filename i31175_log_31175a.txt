@@ -8,3 +8,7 @@ WSURL True port 37291
 STATE HARD elapsed 5.5 info {'u': 'https://tango-portal.tangocard.com/login', 't': 'tangocard.com', 'l': 1504, 'rs': 'complete', 'b': ''}
 HARD_BLOCK
 COOKIES 1 tango 1 valid False up True i31175_cookie_31175a.json
+CNAMES datadome
+HREF https://tango-portal.tangocard.com/login
+HTML_LEN 1504
+DONE

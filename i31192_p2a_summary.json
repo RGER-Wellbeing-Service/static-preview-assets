@@ -1,9 +1,9 @@
 [
  {
   "tag": "d1_default",
-  "meta": "200 1498 text/html; charset=utf-8 2.250887",
-  "dt": 2.3,
-  "len": 1498,
+  "meta": "200 1486 text/html; charset=utf-8 1.076584",
+  "dt": 1.1,
+  "len": 1486,
   "head": "<html lang=\"en\"><head><title>tangocard.com</title><style>#cmsg{animation: A 1.5s;}@keyframes A{0%{opacity:0;}99%{opacity:0;}100%{opacity:1;}}</style><meta name=\"viewport\" content=\"width=device-width, ",
   "kw:dd-response-page--hard-block": false,
   "kw:Access is temporarily restricted": false,
@@ -23,7 +23,7 @@
  },
  {
   "tag": "d2_dcl",
-  "meta": "200 1486 text/html; charset=utf-8 0.104518",
+  "meta": "200 1486 text/html; charset=utf-8 0.112039",
   "dt": 0.1,
   "len": 1486,
   "head": "<html lang=\"en\"><head><title>tangocard.com</title><style>#cmsg{animation: A 1.5s;}@keyframes A{0%{opacity:0;}99%{opacity:0;}100%{opacity:1;}}</style><meta name=\"viewport\" content=\"width=device-width, ",
@@ -45,7 +45,7 @@
  },
  {
   "tag": "d3_load",
-  "meta": "200 1486 text/html; charset=utf-8 0.164887",
+  "meta": "200 1486 text/html; charset=utf-8 0.169500",
   "dt": 0.2,
   "len": 1486,
   "head": "<html lang=\"en\"><head><title>tangocard.com</title><style>#cmsg{animation: A 1.5s;}@keyframes A{0%{opacity:0;}99%{opacity:0;}100%{opacity:1;}}</style><meta name=\"viewport\" content=\"width=device-width, ",
@@ -67,7 +67,7 @@
  },
  {
   "tag": "d4_ni2",
-  "meta": "200 1486 text/html; charset=utf-8 1.081474",
+  "meta": "200 1486 text/html; charset=utf-8 1.093405",
   "dt": 1.1,
   "len": 1486,
   "head": "<html lang=\"en\"><head><title>tangocard.com</title><style>#cmsg{animation: A 1.5s;}@keyframes A{0%{opacity:0;}99%{opacity:0;}100%{opacity:1;}}</style><meta name=\"viewport\" content=\"width=device-width, ",
@@ -89,7 +89,7 @@
  },
  {
   "tag": "d5_root_dcl",
-  "meta": "200 1481 text/html; charset=utf-8 0.134734",
+  "meta": "200 1481 text/html; charset=utf-8 0.085564",
   "dt": 0.1,
   "len": 1481,
   "head": "<html lang=\"en\"><head><title>tangocard.com</title><style>#cmsg{animation: A 1.5s;}@keyframes A{0%{opacity:0;}99%{opacity:0;}100%{opacity:1;}}</style><meta name=\"viewport\" content=\"width=device-width, ",
@@ -111,7 +111,7 @@
  },
  {
   "tag": "s1_shot_dcl",
-  "meta": "200 4299 image/undefined 0.308709",
+  "meta": "200 4299 image/undefined 0.258187",
   "dt": 0.3,
   "len": 4299,
   "head": "\ufffdPNG\r \u001a \u0000\u0000\u0000\rIHDR\u0000\u0000\u0003 \u0000\u0000\u0003 \b\u0006\u0000\u0000\u0000\ufffdp\u0006h\u0000\u0000\u0000\u0001sRGB\u0000\ufffd\ufffd\u001c\ufffd\u0000\u0000\u0010\ufffdIDATx\ufffd\ufffd\ufffd1\u0001\u0000 \f\ufffd0\ufffd\ufffd\ufffd\ufffd\u001c$ \ufffdv\ufffd\ufffd,\u0000\u0000\ufffd\ufffdy\u001d\u0000\u0000\u0000\ufffd\u00c0\u0000\u0000\u0000\u0019\u0003\u0002\u0000\u0000d\f\b\u0000\u0000\ufffd1 \u0000\u0000@\u0180\u0000\u0000\u0000\u0019\u0003\u0002\u0000\u0000d\f\b\u0000\u0000\ufffd1 \u0000\u0000@\u0180\u0000\u0000\u0000\u0019\u0003\u0002\u0000\u0000d\f\b\u0000\u0000\ufffd1 \u0000\u0000@\u0180\u0000\u0000\u0000\u0019\u0003\u0002\u0000\u0000d\f\b\u0000\u0000\ufffd1 \u0000\u0000@\u0180\u0000\u0000\u0000\u0019\u0003\u0002\u0000\u0000d\f\b\u0000\u0000\ufffd1 \u0000\u0000@\u0180\u0000\u0000\u0000\u0019\u0003\u0002\u0000\u0000d\f\b\u0000",
@@ -133,9 +133,9 @@
  },
  {
   "tag": "s2_shot_ni2",
-  "meta": "200 39746 image/undefined 1.338930",
-  "dt": 1.4,
-  "len": 39746,
+  "meta": "200 39812 image/undefined 1.185073",
+  "dt": 1.2,
+  "len": 39812,
   "head": "\ufffdPNG\r \u001a \u0000\u0000\u0000\rIHDR\u0000\u0000\u0003 \u0000\u0000\u0003 \b\u0006\u0000\u0000\u0000\ufffdp\u0006h\u0000\u0000\u0000\u0001sRGB\u0000\ufffd\ufffd\u001c\ufffd\u0000\u0000 \u0000IDATx\ufffd\ufffd\ufffdyX\ufffdu\ufffd\ufffd\ufffd\u0017\b\u001c\u0004T\u0010\ufffdr\ufffdu\u020d4\ufffdI,\ufffd\ufffd\ufffde\ufffd\u0018\ufffdn\ufffdL\ufffdK\ufffd6Na\ufffd\ufffde\ufffd\ufffd\ufffd5\ufffdh\ufffd\ufffd-N\ufffd\u0002\ufffd\ufffd\ufffdd\ufffdg\t\ufffd$\ufffdh\ufffd\ufffd;i.\u001cC\ufffd\ufffd\u001f\ufffd\ufffd?\u001c<\u001b\ufffd7\ufffd\ufffd\ufffdu\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd}w^\ufffd\ufffd\u001c}\f\ufffd0\u0004\u0000\u0000\u0000\u0000\u0016\ufffd\ufffd\u0006\u0000\u0000\u0000\u0000\ufffd~\u0010@\u0000\u0000\u0000\u0000X\ufffd\u0000\u0002\u0000\u0000\u0000\ufffd2\u0004\u0010\u0000\u0000\u0000\u0000\ufffd!\ufffd",
   "kw:dd-response-page--hard-block": false,
   "kw:Access is temporarily restricted": false,

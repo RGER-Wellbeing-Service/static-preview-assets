@@ -1,0 +1,8 @@
+START 01:19:36 tag i31175 DIRECT 31175a
+CHROMIUM Chromium 90.0.4430.212
+KILLED 7 [[301831, "chromium"], [301833, "chromium"], [301834, "chromium"], [301856, "chromium"], [301858, "chromium"], [301874, "chromium"], [301991, "chromium"]]
+CURL_HOME 0 rc 0 out 403|773 err 
+CURL_LOGIN rc 0 out 403|773 err 
+PORTLOG 46301 waited 2.0
+WSURL True port 46301
+STATE HARD elapsed 5.2 info {'u': 'https://tango-portal.tangocard.com/login', 't': 'tangocard.com', 'l': 1504, 'rs': 'complete', 'b': ''}

@@ -1,0 +1,21 @@
+START 00:56:29 tag i31160 31160a region jp sess Lm3xQ7ab
+CHROMIUM Chromium 90.0.4430.212
+KILLED 1 [[301791, "python3"]]
+FWD_UP 46319
+CURL_HOME 0 rc 28 out 000|0 err curl: (28) Operation timed out after 25000 milliseconds with 0 out of 0 bytes received
+ROTATE_SESS U1eStnRJ
+CURL_HOME 1 rc 28 out 000|0 err curl: (28) Operation timed out after 25000 milliseconds with 0 out of 0 bytes received
+ROTATE_SESS vx8lhirO
+CURL_HOME 2 rc 28 out 000|0 err curl: (28) Operation timed out after 25001 milliseconds with 0 out of 0 bytes received
+ROTATE_SESS V1SoxwvJ
+CURL_HOME 3 rc 28 out 000|0 err curl: (28) Operation timed out after 25001 milliseconds with 0 out of 0 bytes received
+ROTATE_SESS SnQeKSMd
+CURL_FAIL_ALL
+PORTLOG 42997 waited 102.0
+WSURL True port 42997
+NAVERR 1 {'u': 'chrome-error://chromewebdata/', 't': 'tango-portal.tangocard.com', 'l': 196891, 'rs': 'complete', 'b': 'This site can’t be reached\n\ntango-portal.tangocard.com took too long to respond.\n\nTry
+ROTATE_SESS 1ag5DD85
+NAVERR 2 {'u': 'chrome-error://chromewebdata/', 't': 'tango-portal.tangocard.com', 'l': 196891, 'rs': 'complete', 'b': 'This site can’t be reached\n\ntango-portal.tangocard.com took too long to respond.\n\nTry
+ROTATE_SESS SwJPp3BA
+PFAIL tango-portal.tangocard.com:443 RuntimeError('upstream CONNECT failed: "timeout(\'timed out\')"')
+STATE None elapsed 227.1 info {'u': 'chrome-error://chromewebdata/', 't': 'tango-portal.tangocard.com', 'l': 196891, 'rs': 'complete', 'b': 'This site can’t be reached\n\ntango-portal.tangocard.com took too long to respond.\n\nTry:\n\nChecking the connection\nChecking t

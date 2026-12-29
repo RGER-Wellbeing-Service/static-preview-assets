@@ -1,0 +1,12 @@
+START 00:29:48 tag i31138 31138b proxy 18700 region jp sess s31138b
+CHROMIUM Chromium 90.0.4430.212
+EXC Traceback (most recent call last):
+  File "/tmp/t31138/c_31138b.py", line 630, in <module>
+    asyncio.get_event_loop().run_until_complete(main())
+  File "/usr/lib/python3.7/asyncio/base_events.py", line 584, in run_until_complete
+    return future.result()
+  File "/tmp/t31138/c_31138b.py", line 331, in main
+    start_forwarder(PROXY_PORT, REGION, SESS)
+  File "/tmp/t31138/c_31138b.py", line 178, in start_forwarder
+    srv.bind(('127.0.0.1', port))
+OSError: [Errno 98] Address already in use

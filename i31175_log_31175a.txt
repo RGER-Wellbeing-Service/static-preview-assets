@@ -1,14 +1,8 @@
-START 01:19:36 tag i31175 DIRECT 31175a
+START 01:19:49 tag i31175 DIRECT 31175a
 CHROMIUM Chromium 90.0.4430.212
-KILLED 7 [[301831, "chromium"], [301833, "chromium"], [301834, "chromium"], [301856, "chromium"], [301858, "chromium"], [301874, "chromium"], [301991, "chromium"]]
+KILLED 9 [[302270, "chromium"], [302272, "chromium"], [302273, "chromium"], [302295, "chromium"], [302297, "chromium"], [302308, "chromium"], [302320, "chromium"], [302350, "chromium"], [302363, "chromium"]]
 CURL_HOME 0 rc 0 out 403|773 err 
 CURL_LOGIN rc 0 out 403|773 err 
-PORTLOG 46301 waited 2.0
-WSURL True port 46301
-STATE HARD elapsed 5.2 info {'u': 'https://tango-portal.tangocard.com/login', 't': 'tangocard.com', 'l': 1504, 'rs': 'complete', 'b': ''}
-HARD_BLOCK
-COOKIES 1 tango 1 valid False up True i31175_cookie_31175a.json
-CNAMES datadome
-HREF https://tango-portal.tangocard.com/login
-HTML_LEN 1504
-DONE
+PORTLOG 37291 waited 2.0
+WSURL True port 37291
+STATE HARD elapsed 5.5 info {'u': 'https://tango-portal.tangocard.com/login', 't': 'tangocard.com', 'l': 1504, 'rs': 'complete', 'b': ''}

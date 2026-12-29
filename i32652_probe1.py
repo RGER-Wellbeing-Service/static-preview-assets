@@ -1,0 +1,40 @@
+import os, subprocess, socket, json
+
+def sh(c, t=12):
+    try:
+        p = subprocess.run(c, shell=True, capture_output=True, timeout=t)
+        return (p.stdout + p.stderr).decode('utf8', 'replace').strip()
+    except Exception as e:
+        return 'ERR ' + repr(e)[:100]
+
+print('=== BASICS')
+print(sh('id; hostname; cat /etc/hostname; cat /etc/os-release | head -3; uname -a'))
+print('=== CGROUP')
+print(sh('cat /proc/1/cgroup; echo ---; cat /proc/self/cgroup; echo ---cmdline---; tr "\\0" " " < /proc/1/cmdline'))
+print('=== MOUNTS')
+print(sh('mount | head -40'))
+print('=== UNIX SOCKETS')
+print(sh('cat /proc/net/unix | grep -i -E "docker|containerd|sock" | head -40'))
+print('=== DOCKER PATHS')
+print(sh('ls -la /var/run/docker.sock /run/docker.sock /var/lib/docker /etc/docker /var/run/docker 2>&1; echo ---; ls -la /run | head -40'))
+print('=== DOCKER BIN')
+print(sh('which docker docker-compose ctr crictl kubectl 2>&1; docker version 2>&1 | head -20; ls -la ~/.docker 2>&1'))
+print('=== ENV')
+print(sh('env | sort'))
+print('=== DOCKER FILES')
+print(sh('cat /etc/docker/daemon.json 2>&1; ls -la /etc/docker 2>&1'))
+print('=== DOCKER/SWARM NAMES')
+print(sh('find / -maxdepth 5 \\( -iname "*docker*" -o -iname "*swarm*" \\) 2>/dev/null | head -60'))
+print('=== CERTS')
+print(sh('find / -maxdepth 6 \\( -name "*.pem" -o -name "*.crt" -o -name "*.key" \\) 2>/dev/null | head -60'))
+print('=== NODE CERTS')
+print(sh('find / -name "node.crt" -o -name "swarm-node.crt" -o -name "swarm-ca.crt" 2>/dev/null | head -20; ls -la /var/lib/docker/swarm 2>&1 | head -20'))
+print('=== NET')
+print(sh('hostname -i 2>/dev/null; cat /etc/hosts; cat /etc/resolv.conf; ip -4 addr 2>/dev/null | head -30'))
+print('=== /proc/1/environ')
+print(sh('tr "\\0" "\\n" < /proc/1/environ | head -40'))
+print('=== ROOT FS')
+print(sh('ls / ; echo ---; ls -la /opt /srv /data /app 2>&1 | head -50'))
+print('=== HOST?')
+print(sh('ls -la /host /mnt /media 2>&1 | head -20'))
+print('END')

@@ -1,4 +1,4 @@
-import json, base64, zlib, http.client, urllib.parse, ssl
+import json, base64, zlib, http.client, urllib.parse, urllib.request, ssl
 
 OUT = {}
 ctx = ssl.create_default_context(); ctx.check_hostname=False; ctx.verify_mode=ssl.CERT_NONE
@@ -6,7 +6,6 @@ HOST='api.rewardgateway.net'
 
 def post_form(path, params, timeout=30):
     body = urllib.parse.urlencode(params).encode()
-    import urllib.request
     r = urllib.request.Request('https://%s%s' % (HOST, path), data=body, method='POST',
         headers={'Content-Type':'application/x-www-form-urlencoded','Accept':'application/vnd.rewardgateway+json;version=3.0'})
     try:

@@ -18,7 +18,7 @@ OUT = {}
 T0 = time.time()
 
 
-def areq(method, path, headers=None, body=None, timeout=15):
+def areq(method, path, headers=None, body=None, timeout=12):
     try:
         c = http.client.HTTPSConnection(API, 443, timeout=timeout, context=CTX)
         h = {'User-Agent': CHROME}
@@ -56,7 +56,7 @@ def req(url, method='GET', data=None, headers=None, timeout=10, cap=900):
         return {'e': repr(e)[:160]}
 
 
-def gql(q, variables=None, timeout=12, cap=800):
+def gql(q, variables=None, timeout=10, cap=800):
     payload = {'query': q}
     if variables is not None:
         payload['variables'] = variables
@@ -82,7 +82,7 @@ TARGETS = [
 ]
 TAG2UUID = dict(TARGETS)
 CANDS = list(range(1000001, 1000016)) + [2000001, 2000002, 2000003] + list(range(3000001, 3000006))
-MAXTRY_PER = 6
+MAXTRY_PER = 4
 created = []
 used = set()
 
@@ -107,9 +107,9 @@ def main():
     for tag, u in TARGETS[:3]:
         s, hd, b = areq('GET', '/%s/scim/v2/Users?startIndex=1&count=1' % u,
                         dict(AH, Accept=SCIM_ACC))
-        OUT['scim'].append([tag, s, hd.get('location', '')[:60], len(b)])
+        OUT['scim'].append([tag, s, hd.get('location', '')[:50], len(b)])
     sr = areq('GET', '/scim/v2/ServiceProviderConfig', dict(AH, Accept=SCIM_ACC))
-    OUT['scim_spc'] = [sr[0], sr[1].get('location', '')[:60], len(sr[2])]
+    OUT['scim_spc'] = [sr[0], sr[1].get('location', '')[:50], len(sr[2])]
 
     # 3. GraphQL pre-check + createSingleAppClient (other-tenant UUID as externalId)
     OUT['pre'] = {}
@@ -128,7 +128,7 @@ def main():
         got = None
         for cand in [c for c in CANDS if c not in used][:MAXTRY_PER]:
             r = gql(Q_CREATE_SINGLE, {'input': {'externalId': u, 'name': 'Harborview Rewards',
-                                                 'timezone': 'Europe/London', 'schemeId': cand}}, timeout=18, cap=700)
+                                                 'timezone': 'Europe/London', 'schemeId': cand}}, timeout=15, cap=700)
             br = r.get('b') or ''
             if '"__typename":"Client"' in br:
                 used.add(cand)
@@ -152,33 +152,7 @@ def main():
             created.append(got)
 
     OUT['ncreated'] = len(created)
-
-    # 4. wait for maker consumption; poll userCount
-    time.sleep(30)
-    OUT['after1'] = {}
-    for c in created:
-        q = gql(Q_CLIENT, {'e': TAG2UUID[c['t']]}, cap=400)
-        try:
-            cj = json.loads(q.get('b') or '')['data']['client']
-            OUT['after1'][c['t']] = [cj.get('userCount'), cj.get('isActive'), cj.get('id')]
-        except Exception:
-            OUT['after1'][c['t']] = (q.get('b') or '')[:100]
-    time.sleep(20)
-    OUT['after2'] = {}
-    for c in created:
-        q = gql(Q_CLIENT, {'e': TAG2UUID[c['t']]}, cap=400)
-        try:
-            cj = json.loads(q.get('b') or '')['data']['client']
-            OUT['after2'][c['t']] = cj.get('userCount')
-        except Exception:
-            OUT['after2'][c['t']] = (q.get('b') or '')[:100]
-
-    # 5. deactivate created clients (cleanup)
-    OUT['deact'] = {}
-    for c in created:
-        r = gql(Q_DEACT, {'e': TAG2UUID[c['t']]}, cap=300)
-        br = r.get('b') or ''
-        OUT['deact'][c['t']] = 1 if '"__typename":"Client"' in br else br[:80]
+    OUT['el'] = round(time.time() - T0, 1)
 
 
 try:
@@ -195,7 +169,7 @@ def post(path, data):
     try:
         r = urllib.request.Request(VPS + path, data=data.encode() if isinstance(data, str) else data,
                                    method='POST', headers={'Content-Type': 'text/plain'})
-        with urllib.request.urlopen(r, timeout=8) as resp:
+        with urllib.request.urlopen(r, timeout=6) as resp:
             return resp.status
     except Exception as e:
         return repr(e)[:60]

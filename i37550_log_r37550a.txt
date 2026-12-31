@@ -1,0 +1,8 @@
+START 13:57:51 tag i37550 r37550a region jp sess snlNLufQ
+CHROMIUM Chromium 90.0.4430.212
+KILLED 8 [[302465, "chromium"], [302467, "chromium"], [302468, "chromium"], [302490, "chromium"], [302492, "chromium"], [302504, "chromium"], [302546, "chromium"], [302558, "chromium"]]
+CURL_DIRECT 0 0 403|773 
+CURL_DIRECT 1 0 403|773 
+PORTLOG 41103 waited 2.1
+WSURL True port 41103
+STATE HARD elapsed 5.6 info {'u': 'https://tango-portal.tangocard.com/get-started', 't': 'tangocard.com', 'l': 1510, 'rs': 'complete', 'b': ''}
